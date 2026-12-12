@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#140d10">
+<title>GlamMUA Rosegold — Safe Data Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#110a0d;--card:#1b1115;--el:#26181e;
+  --rg:#c97b84;--rg2:#f5cdd2;--rg-grad:linear-gradient(135deg,#b76e79 0%,#f6d0d5 50%,#9c535e 100%);
+  --blush:#eab8bf;--blush2:#fde8eb;--txt:#fdf5f6;--mut:#bfa4a9;--ok:#68e3aa;--warn:#ffd17c;--bad:#ff7588;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:radial-gradient(circle at top right,rgba(234,184,191,.1),transparent 42%),var(--bg);color:var(--txt);padding-bottom:78px;font-size:14px}
+h1,h2,h3,.serif{font-family:'Playfair Display',serif}
+.top{position:sticky;top:0;z-index:30;background:rgba(17,10,13,.96);backdrop-filter:blur(8px);border-bottom:1px solid rgba(201,123,132,.35);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:35px;height:35px;border-radius:10px;background:var(--rg-grad);color:#1a0d11;display:grid;place-items:center;font-weight:700;font-family:'Playfair Display',serif;box-shadow:0 3px 12px rgba(183,110,121,.4);flex-shrink:0}
+.wrap{max-width:1100px;margin:auto;padding:16px}
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:40;background:#160d11;border-top:1px solid rgba(201,123,132,.38);display:flex;justify-content:space-around;padding:6px 2px}
+.nav button{background:none;border:none;color:var(--mut);font-size:11px;padding:6px 8px;border-radius:10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.nav button.on{color:var(--rg2);background:rgba(201,123,132,.18);font-weight:600}
+.sec{display:none}.sec.on{display:block}
+.row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid rgba(201,123,132,.28);border-radius:14px;padding:14px;margin-bottom:14px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.stat-v{font-size:22px;font-weight:700;color:var(--rg2);font-family:'Playfair Display',serif;margin:4px 0}
+.stat-s{font-size:12px;color:var(--blush)}
+.btn{border:none;border-radius:10px;padding:9px 14px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn-g{background:var(--rg-grad);color:#1a0d11;box-shadow:0 3px 12px rgba(183,110,121,.3)}
+.btn-p{background:rgba(234,184,191,.15);border:1px solid var(--blush);color:var(--blush2)}
+.btn-o{background:transparent;border:1px solid rgba(201,123,132,.48);color:var(--rg2)}
+.btn-d{background:rgba(255,117,136,.15);border:1px solid rgba(255,117,136,.45);color:#ffa4b1}
+.btn-sm{padding:6px 10px;font-size:11.5px}
+input,select,textarea{width:100%;background:#120a0d;border:1px solid rgba(201,123,132,.3);border-radius:9px;padding:9px 11px;color:var(--txt);font-size:13px;font-family:inherit;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--rg2)}
+label{display:block;font-size:11.5px;color:var(--blush2);margin-bottom:4px;font-weight:600}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fg .full{grid-column:1/-1}
+.tbl-w{overflow-x:auto;border:1px solid rgba(234,184,191,.22);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{background:#25171d;color:var(--rg2);padding:10px;text-align:left;white-space:nowrap}
+td{padding:10px;border-top:1px solid rgba(255,255,255,.06);vertical-align:middle}
+.bdg{padding:3px 9px;border-radius:99px;font-size:11px;font-weight:600;display:inline-block}
+.b-ok{background:rgba(104,227,170,.16);color:var(--ok)}.b-dp{background:rgba(201,123,132,.24);color:var(--rg2)}
+.b-no{background:rgba(255,117,136,.16);color:#ffa4b1}.b-pk{background:rgba(234,184,191,.16);color:var(--blush2)}
+.alert{display:none;background:rgba(255,117,136,.14);border:1px solid var(--bad);color:#ffc2cb;padding:10px 12px;border-radius:10px;font-size:12.5px;margin-bottom:12px}
+.alert.on{display:block}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal-h{text-align:center;font-size:11px;color:var(--rg2);padding:4px 0;font-weight:600}
+.cal-c{min-height:66px;background:#140c0f;border:1px solid rgba(255,255,255,.07);border-radius:9px;padding:5px;cursor:pointer;font-size:11px}
+.cal-c.sel{border-color:var(--rg2);background:rgba(201,123,132,.16)}
+.cal-c.tod{border-color:var(--rg)}
+.cal-dot{background:rgba(201,123,132,.26);color:var(--rg2);border-left:2px solid var(--blush2);padding:1px 4px;border-radius:4px;font-size:9.5px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.thumb{width:100%;height:190px;object-fit:cover;border-radius:10px;background:#0b0709;cursor:pointer}
+.modal{position:fixed;inset:0;background:rgba(8,4,6,.86);z-index:80;display:none;align-items:center;justify-content:center;padding:12px;overflow-y:auto}
+.modal.on{display:flex}
+.mbox{background:var(--card);border:1px solid var(--rg);border-radius:16px;width:100%;max-width:660px;max-height:92vh;overflow-y:auto;padding:18px}
+.inv{background:#fffafa;color:#241519;padding:24px;border-radius:10px;border-top:6px solid #b76e79}
+.inv th{background:#4a252d;color:#f8dce0}.inv td{border-top:1px solid #f2e4e7;color:#2c1b20}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--warn);display:inline-block}.dot.ok{background:var(--ok)}
+.safe-banner{background:linear-gradient(90deg,rgba(201,123,132,.18),rgba(234,184,191,.08));border:1px solid rgba(201,123,132,.4);border-radius:12px;padding:10px 14px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px}
+.toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#27181e;border:1px solid var(--rg);color:var(--rg2);padding:10px 16px;border-radius:10px;font-size:12.5px;z-index:120;display:none;text-align:center;max-width:90vw}
+.toast.on{display:block}
+@media(max-width:640px){.fg{grid-template-columns:1fr}}
+@media print{body *{visibility:hidden!important}#invArea,#invArea *{visibility:visible!important}#invArea{position:fixed;left:0;top:0;width:100%;padding:16px;border:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <div class="logo" id="bLogo">R</div>
+    <div>
+      <div class="serif" style="color:var(--rg2);font-weight:700;font-size:15px" id="bName">Rosé Glam Studio</div>
+      <div style="font-size:10.5px;color:var(--blush)" id="safeStatus"><span class="dot" id="sDot"></span> Tersimpan di Perangkat</div>
+    </div>
+  </div>
+  <div style="display:flex;gap:6px">
+    <button class="btn btn-sm btn-o" onclick="openM('mVault')">🔒 Brankas Data</button>
+    <button class="btn btn-sm btn-g" onclick="openBooking()">+ Booking</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- Safe Data Banner -->
+  <div class="safe-banner" id="backupBanner">
+    <div>
+      <b style="color:var(--rg2)" id="bkBannerTitle">Data tersimpan aman di perangkat ini</b>
+      <div style="font-size:11.5px;color:var(--mut)" id="bkBannerSub">Simpan cadangan ke Google Drive / WA diri sendiri agar aman jika ganti HP.</div>
+    </div>
+    <button class="btn btn-sm btn-p" onclick="openM('mVault')">Backup Sekarang</button>
+  </div>
+
+  <!-- 1. OMSET & REKAP -->
+  <section id="v-dash" class="sec on">
+    <div class="row">
+      <div><h2 style="color:var(--rg2)">Omset &amp; Rekapan</h2><div style="font-size:12px;color:var(--mut)">Laporan bulanan makeup &amp; persewaan</div></div>
+      <div style="display:flex;gap:8px"><input type="month" id="dMonth" style="width:auto" onchange="renderDash()"><button class="btn btn-sm btn-p" onclick="expCSV()">Export Excel</button></div>
+    </div>
+    <div class="grid">
+      <div class="card"><div style="font-size:11px;color:var(--mut)">OMSET BULAN INI</div><div class="stat-v" id="sOmset">Rp 0</div><div class="stat-s" id="sSplit">Makeup: Rp 0 | Sewa: Rp 0</div></div>
+      <div class="card"><div style="font-size:11px;color:var(--mut)">UANG MASUK (DP/LUNAS)</div><div class="stat-v" style="color:var(--ok)" id="sCash">Rp 0</div><div class="stat-s" id="sPiutang">Piutang: Rp 0</div></div>
+      <div class="card"><div style="font-size:11px;color:var(--mut)">REKAP JOB</div><div class="stat-v" id="sJobs">0 Job</div><div class="stat-s" id="sNext">Terdekat: -</div></div>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--blush2);margin-bottom:10px;font-size:16px">Rekapan Job Bulan Ini</h3>
+      <div class="tbl-w"><table><thead><tr><th>Tgl &amp; Jam</th><th>Klien</th><th>Layanan</th><th>Total</th><th>Status</th></tr></thead><tbody id="dRecap"></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- 2. BOOKING & SEWA -->
+  <section id="v-book" class="sec">
+    <div class="row">
+      <h2 style="color:var(--rg2)">Booking &amp; Persewaan</h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <input type="text" id="qBook" placeholder="Cari klien..." style="width:150px" oninput="renderBooks()">
+        <select id="fStat" style="width:auto" onchange="renderBooks()"><option value="ALL">Semua</option><option value="DP">DP</option><option value="Lunas">Lunas</option><option value="Batal">Batal</option></select>
+      </div>
+    </div>
+    <div class="card"><div class="tbl-w"><table><thead><tr><th>Tgl/Jam</th><th>Klien</th><th>Makeup &amp; Sewa</th><th>Tagihan</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="tBooks"></tbody></table></div></div>
+  </section>
+
+  <!-- 3. KALENDER & STORY IG -->
+  <section id="v-cal" class="sec">
+    <div class="row">
+      <div style="display:flex;align-items:center;gap:8px">
+        <button class="btn btn-sm btn-o" onclick="mvCal(-1)">&larr;</button>
+        <h3 style="color:var(--rg2)" id="cTitle"></h3>
+        <button class="btn btn-sm btn-o" onclick="mvCal(1)">&rarr;</button>
+      </div>
+      <button class="btn btn-sm btn-p" onclick="openStory()">Buat Story IG</button>
+    </div>
+    <div class="card">
+      <div class="cal"><div class="cal-h">Sen</div><div class="cal-h">Sel</div><div class="cal-h">Rab</div><div class="cal-h">Kam</div><div class="cal-h">Jum</div><div class="cal-h">Sab</div><div class="cal-h">Min</div></div>
+      <div class="cal" id="cGrid"></div>
+    </div>
+    <div class="card">
+      <div class="row" style="margin-bottom:8px"><b style="color:var(--blush2)" id="cSelTitle">Jadwal</b><button class="btn btn-sm btn-g" onclick="openBooking(null,selDate)">+ Job Tgl Ini</button></div>
+      <div id="cSelList"></div>
+    </div>
+  </section>
+
+  <!-- 4. SEWA KEBAYA & HEELS -->
+  <section id="v-inv" class="sec">
+    <div class="row">
+      <h2 style="color:var(--rg2)">Sewa Kebaya, Heels &amp; Lainnya</h2>
+      <button class="btn btn-sm btn-g" onclick="openInv()">+ Tambah Item</button>
+    </div>
+    <div class="grid3" id="gInv"></div>
+  </section>
+
+  <!-- 5. PORTOFOLIO & STUDIO -->
+  <section id="v-port" class="sec">
+    <div class="row">
+      <h2 style="color:var(--rg2)">Portofolio &amp; Profil Studio</h2>
+      <button class="btn btn-sm btn-g" onclick="openM('mPort')">+ Upload Karya</button>
+    </div>
+    <div class="grid3" id="gPort" style="margin-bottom:18px"></div>
+    <div class="card">
+      <h3 style="color:var(--blush2);margin-bottom:10px">Pengaturan Studio &amp; Invoice</h3>
+      <div class="fg">
+        <div><label>Nama Studio</label><input id="pName"></div>
+        <div><label>Instagram (@...)</label><input id="pIg"></div>
+        <div><label>No WA (628...)</label><input id="pWa"></div>
+        <div><label>Rekening Bank</label><input id="pBank"></div>
+        <div class="full"><label>Alamat</label><input id="pAddr"></div>
+        <div class="full"><label>Syarat &amp; Ketentuan Invoice</label><textarea id="pTerms" rows="2"></textarea></div>
+        <div class="full" style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-g" onclick="saveSet()">Simpan Profil</button>
+          <button class="btn btn-p" onclick="openM('mVault')">🔒 Brankas &amp; Cadangan Data</button>
+          <button class="btn btn-d" onclick="resetDemo()">Reset Data Demo</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="nav">
+  <button class="on" data-v="dash" onclick="go('dash')"><span>📊</span>Omset</button>
+  <button data-v="book" onclick="go('book')"><span>💄</span>Booking</button>
+  <button data-v="cal" onclick="go('cal')"><span>📅</span>Kalender</button>
+  <button data-v="inv" onclick="go('inv')"><span>👗</span>Sewa</button>
+  <button data-v="port" onclick="go('port')"><span>✨</span>Porto</button>
+</nav>
+
+<!-- MODAL BOOKING -->
+<div class="modal" id="mBook"><div class="mbox">
+  <div class="row"><h3 style="color:var(--rg2)" id="mbTitle">Booking &amp; Sewa</h3><button class="btn btn-sm btn-o" onclick="closeM('mBook')">&times;</button></div>
+  <div class="alert" id="cAlert"></div>
+  <input type="hidden" id="ebId">
+  <div class="fg">
+    <div><label>Nama Klien *</label><input id="bCli"></div>
+    <div><label>No WA</label><input id="bPhone" placeholder="0812..."></div>
+    <div><label>Tanggal Acara *</label><input type="date" id="bDate" onchange="chkConflict()"></div>
+    <div><label>Jam (Mulai - Selesai)</label><div style="display:flex;gap:6px"><input type="time" id="bStart" onchange="chkConflict()"><input type="time" id="bEnd" onchange="chkConflict()"></div></div>
+    <div class="full"><label>Lokasi</label><input id="bLoc"></div>
+    <div><label>Layanan Makeup</label><input id="bSvc" placeholder="Akad / Wisuda / Lamaran"></div>
+    <div><label>Harga Makeup (Rp)</label><input type="number" id="bMPrice" value="0" oninput="calcB()"></div>
+    <div class="full" style="background:#140c0f;padding:10px;border-radius:10px;border:1px solid rgba(201,123,132,.3)">
+      <div class="row" style="margin-bottom:8px"><label style="margin:0">Item Sewa (Kebaya/Heels)</label><button type="button" class="btn btn-sm btn-p" onclick="addRent()">+ Item</button></div>
+      <div id="rRows" style="display:flex;flex-direction:column;gap:8px"></div>
+    </div>
+    <div><label>Diskon (Rp)</label><input type="number" id="bDisc" value="0" oninput="calcB()"></div>
+    <div><label>DP / Dibayar (Rp)</label><input type="number" id="bDp" value="0" oninput="calcB()"></div>
+    <div><label>Status</label><select id="bStat" onchange="calcB()"><option value="DP">DP</option><option value="Lunas">Lunas</option><option value="Batal">Batal</option></select></div>
+    <div><label>Ringkasan</label><div style="padding:9px;background:#120a0d;border-radius:9px;font-size:12px">Total: <b style="color:var(--rg2)" id="bTot">Rp 0</b> | Sisa: <b style="color:var(--blush)" id="bRem">Rp 0</b></div></div>
+    <div class="full"><label>Catatan</label><textarea id="bNote" rows="2"></textarea></div>
+  </div>
+  <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px">
+    <button class="btn btn-o" onclick="closeM('mBook')">Batal</button>
+    <button class="btn btn-g" onclick="saveBook()">Simpan</button>
+  </div>
+</div></div>
+
+<!-- MODAL INVENTORY -->
+<div class="modal" id="mInv"><div class="mbox" style="max-width:460px">
+  <div class="row"><h3 style="color:var(--rg2)">Item Persewaan</h3><button class="btn btn-sm btn-o" onclick="closeM('mInv')">&times;</button></div>
+  <input type="hidden" id="eiId">
+  <div class="fg">
+    <div class="full"><label>Nama Item *</label><input id="iName" placeholder="Kebaya Rosegold / Heels Pearl"></div>
+    <div><label>Kategori</label><select id="iCat"><option>Kebaya</option><option>Heels</option><option>Beskap</option><option>Aksesoris</option><option>Lainnya</option></select></div>
+    <div><label>Ukuran / Warna</label><input id="iSize" placeholder="M / 38"></div>
+    <div><label>Harga Sewa (Rp)</label><input type="number" id="iPrice" value="300000"></div>
+    <div><label>Stok</label><input type="number" id="iStock" value="1" min="1"></div>
+    <div class="full"><label>Foto (Opsional)</label><input type="file" accept="image/*" onchange="upImg(event,'iImg')"><input type="hidden" id="iImg"></div>
+  </div>
+  <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px"><button class="btn btn-g" onclick="saveInv()">Simpan Item</button></div>
+</div></div>
+
+<!-- MODAL PORTFOLIO -->
+<div class="modal" id="mPort"><div class="mbox" style="max-width:460px">
+  <div class="row"><h3 style="color:var(--rg2)">Upload Portofolio</h3><button class="btn btn-sm btn-o" onclick="closeM('mPort')">&times;</button></div>
+  <div class="fg">
+    <div class="full"><label>Judul Look *</label><input id="ptTitle" placeholder="Bridal Rosegold Glam"></div>
+    <div class="full"><label>Kategori</label><select id="ptCat"><option>Bridal / Akad</option><option>Wisuda</option><option>Lamaran</option><option>Party</option></select></div>
+    <div class="full"><label>Foto *</label><input type="file" accept="image/*" onchange="upImg(event,'ptImg')"><input type="hidden" id="ptImg"></div>
+  </div>
+  <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px"><button class="btn btn-g" onclick="savePort()">Simpan</button></div>
+</div></div>
+
+<!-- MODAL INVOICE -->
+<div class="modal" id="mInvPrint"><div class="mbox" style="max-width:720px">
+  <div class="row"><h3 style="color:var(--rg2)">Invoice</h3><div style="display:flex;gap:6px"><button class="btn btn-sm btn-p" id="btnWaInv">Kirim WA</button><button class="btn btn-sm btn-g" onclick="window.print()">Cetak / PDF</button><button class="btn btn-sm btn-o" onclick="closeM('mInvPrint')">&times;</button></div></div>
+  <div id="invArea" class="inv"></div>
+</div></div>
+
+<!-- MODAL STORY IG -->
+<div class="modal" id="mStory"><div class="mbox" style="max-width:520px;text-align:center">
+  <div class="row"><h3 style="color:var(--rg2)">Poster Story IG (1080×1920)</h3><button class="btn btn-sm btn-o" onclick="closeM('mStory')">&times;</button></div>
+  <div style="display:flex;gap:8px;margin-bottom:10px;justify-content:center;flex-wrap:wrap">
+    <input type="month" id="stMonth" style="width:auto" onchange="drawStory()">
+    <input type="number" id="stLimit" value="2" min="1" style="width:70px" onchange="drawStory()">
+    <button class="btn btn-g" onclick="dlStory()">Download PNG</button>
+  </div>
+  <canvas id="stCanvas" width="1080" height="1920" style="width:240px;height:426px;border-radius:14px;border:2px solid var(--rg)"></canvas>
+</div></div>
+
+<!-- MODAL BRANKAS DATA AMAN (MUDAH DIPAHAMI) -->
+<div class="modal" id="mVault"><div class="mbox" style="max-width:500px">
+  <div class="row"><h3 style="color:var(--rg2)">🔒 Brankas &amp; Cadangan Data</h3><button class="btn btn-sm btn-o" onclick="closeM('mVault')">&times;</button></div>
+  <div style="background:#140c0f;border:1px solid rgba(201,123,132,.3);padding:12px;border-radius:12px;margin-bottom:14px;font-size:12.5px">
+    <div><b>Status Penyimpanan:</b> <span style="color:var(--ok)" id="vaultEngine">Aktif (Kapasitas Besar)</span></div>
+    <div style="margin-top:4px;color:var(--mut)" id="vaultLastBk">Terakhir backup file: Belum pernah</div>
+  </div>
+
+  <p style="font-size:12.5px;color:var(--blush2);margin-bottom:12px;line-height:1.6">
+    Semua data otomatis tersimpan di HP/Laptop ini. Supaya <b>100% aman</b> dan bisa dipindahkan ke HP/Laptop lain kapan saja, simpan 1 file cadangan ke <b>Google Drive</b> atau kirim ke <b>WhatsApp nomor Anda sendiri</b>:
+  </p>
+
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <button class="btn btn-g" onclick="backupShare()" style="padding:12px">
+      📤 Simpan Cadangan ke GDrive / Kirim ke WA
+    </button>
+    <button class="btn btn-o" onclick="backupDownload()" style="padding:11px">
+      💾 Download File Cadangan (.json)
+    </button>
+    <label class="btn btn-p" style="padding:11px;cursor:pointer">
+      📥 Buka / Pulihkan Data dari File Cadangan
+      <input type="file" accept=".json" style="display:none" onchange="restoreBackup(event)">
+    </label>
+  </div>
+</div></div>
+
+<!-- MODAL LIGHTBOX FOTO -->
+<div class="modal" id="mZoom" onclick="closeM('mZoom')">
+  <img id="zImg" src="" style="max-width:92vw;max-height:88vh;border-radius:14px;border:2px solid var(--rg)">
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const DB_NAME='GlamMUA_SafeDB', STORE='state', LS_KEY='glam_rosegold_safe_v1';
+const $=id=>document.getElementById(id);
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const rp=n=>'Rp '+Number(n||0).toLocaleString('id-ID');
+const esc=s=>String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const tMin=t=>t?t.split(':').reduce((h,m)=>+h*60+ +m):null;
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(window._tt);window._tt=setTimeout(()=>t.classList.remove('on'),3200)}
+
+let cY=new Date().getFullYear(),cM=new Date().getMonth(),selDate=iso(new Date()),tRents=[];
+
+// ==================== INDEXEDDB + FALLBACK STORAGE ====================
+function openIDB(){
+  return new Promise((res,rej)=>{
+    if(!window.indexedDB)return rej();
+    const q=indexedDB.open(DB_NAME,1);
+    q.onupgradeneeded=e=>{if(!e.target.result.objectStoreNames.contains(STORE))e.target.result.createObjectStore(STORE)};
+    q.onsuccess=e=>res(e.target.result);
+    q.onerror=()=>rej();
+  });
+}
+async function loadSafeData(){
+  try{
+    const idb=await openIDB();
+    const data=await new Promise((res,rej)=>{
+      const tx=idb.transaction(STORE,'readonly');
+      const r=tx.objectStore(STORE).get('main');
+      r.onsuccess=()=>res(r.result||null);
+      r.onerror=()=>rej();
+    });
+    if(data&&data.book){$('vaultEngine').textContent='IndexedDB Aktif (Aman & Kapasitas Besar)';return data;}
+  }catch{
+    $('vaultEngine').textContent='Mode Browser Lokal';
+  }
+  try{const ls=JSON.parse(localStorage.getItem(LS_KEY)||'null');if(ls&&ls.book)return ls;}catch{}
+  return defData();
+}
+async function saveSafeData(){
+  db.dirty=true;
+  try{
+    const idb=await openIDB();
+    await new Promise((res,rej)=>{
+      const tx=idb.transaction(STORE,'readwrite');
+      tx.objectStore(STORE).put(db,'main');
+      tx.oncomplete=()=>res();tx.onerror=()=>rej();
+    });
+  }catch{}
+  try{localStorage.setItem(LS_KEY,JSON.stringify(db))}catch{}
+  updBackupUI();
+}
+
+function defData(){
+  const ym=iso(new Date()).slice(0,7);
+  return {
+    lastBackup:'', dirty:false,
+    set:{name:'Rosé Glam Studio',ig:'@roseglam.mua',wa:'6281234567890',addr:'Jl. Kemang No. 24, Jakarta',bank:'BCA 8820192831 a.n Rose Studio',terms:'1. DP min 30% untuk kunci tanggal.\n2. Pelunasan max H-1.'},
+    inv:[
+      {id:'i1',name:'Kebaya Payet Rosegold',cat:'Kebaya',size:'M',price:650000,stock:1,img:''},
+      {id:'i2',name:'Kebaya Blush Pearl',cat:'Kebaya',size:'L',price:550000,stock:2,img:''},
+      {id:'i3',name:'Rosegold Heels 9cm',cat:'Heels',size:'38',price:150000,stock:1,img:''}
+    ],
+    book:[
+      {id:'INV-001',cli:'Kak Clarissa',phone:'081299887766',date:ym+'-14',start:'05:00',end:'08:30',loc:'Hotel Mulia',svc:'Akad Nikah Bridal',mPrice:3500000,rents:[{id:'i1',name:'Kebaya Payet Rosegold',qty:1,price:650000,rs:ym+'-14',re:ym+'-14'}],disc:100000,dp:4050000,stat:'Lunas',note:''},
+      {id:'INV-002',cli:'Kak Amanda',phone:'085611223344',date:ym+'-21',start:'07:00',end:'09:00',loc:'Studio',svc:'Makeup Wisuda',mPrice:550000,rents:[{id:'i2',name:'Kebaya Blush Pearl',qty:1,price:550000,rs:ym+'-21',re:ym+'-21'}],disc:0,dp:400000,stat:'DP',note:''}
+    ],
+    port:[]
+  };
+}
+
+let db=defData();
+function save(){saveSafeData()}
+
+function updBackupUI(){
+  const today=iso(new Date());
+  const okToday=db.lastBackup&&db.lastBackup.startsWith(today)&&!db.dirty;
+  $('sDot').classList.toggle('ok',okToday);
+  $('safeStatus').innerHTML=`<span class="dot ${okToday?'ok':''}" id="sDot"></span> ${okToday?'Aman & Sudah Backup':'Tersimpan Lokal'}`;
+  $('vaultLastBk').textContent='Terakhir backup file: '+(db.lastBackup||'Belum pernah');
+  $('bkBannerTitle').textContent=okToday?'Data Aman & Sudah Dicadangkan Hari Ini':'Data tersimpan aman di perangkat ini';
+}
+
+function tot(b){
+  const m=+b.mPrice||0, r=(b.rents||[]).reduce((s,x)=>s+(+x.price||0)*(+x.qty||1),0), d=+b.disc||0;
+  const total=Math.max(0,m+r-d), paid=b.stat==='Lunas'?total:Math.min(total,+b.dp||0);
+  return {m,r,d,total,paid,rem:b.stat==='Batal'?0:Math.max(0,total-paid)};
+}
+
+function go(v){
+  document.querySelectorAll('.sec').forEach(x=>x.classList.remove('on'));
+  $('v-'+v).classList.add('on');
+  document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('on',x.dataset.v===v));
+  if(v==='dash')renderDash();if(v==='book')renderBooks();if(v==='cal')renderCal();if(v==='inv')renderInv();if(v==='port')renderPort();
+}
+function openM(id){$(id).classList.add('on')}
+function closeM(id){$(id).classList.remove('on')}
+
+function renderDash(){
+  if(!$('dMonth').value)$('dMonth').value=iso(new Date()).slice(0,7);
+  const ym=$('dMonth').value;
+  const jobs=db.book.filter(b=>b.stat!=='Batal'&&(b.date||'').startsWith(ym));
+  let om=0,omM=0,omS=0,cash=0,piu=0;
+  jobs.forEach(b=>{const t=tot(b);om+=t.total;omM+=t.m;omS+=t.r;cash+=t.paid;piu+=t.rem});
+  $('sOmset').textContent=rp(om);
+  $('sSplit').textContent=`Makeup: ${rp(omM)} | Sewa: ${rp(omS)}`;
+  $('sCash').textContent=rp(cash);
+  $('sPiutang').textContent=`Piutang: ${rp(piu)}`;
+  $('sJobs').textContent=`${jobs.length} Job`;
+  const nxt=db.book.filter(b=>b.stat!=='Batal'&&b.date>=iso(new Date())).sort((a,b)=>a.date.localeCompare(b.date))[0];
+  $('sNext').textContent=nxt?`Terdekat: ${nxt.date} (${nxt.cli})`:'Terdekat: -';
+  $('dRecap').innerHTML=jobs.sort((a,b)=>a.date.localeCompare(b.date)).map(b=>{
+    const t=tot(b);
+    return `<tr><td><b>${b.date}</b><br><small style="color:var(--mut)">${b.start||'-'}</small></td><td>${esc(b.cli)}</td><td>${esc(b.svc||'Sewa')}</td><td style="color:var(--rg2)">${rp(t.total)}</td><td><span class="bdg ${b.stat==='Lunas'?'b-ok':'b-dp'}">${b.stat}</span></td></tr>`;
+  }).join('')||'<tr><td colspan="5" style="text-align:center;color:var(--mut)">Belum ada job bulan ini</td></tr>';
+}
+
+function expCSV(){
+  const ym=$('dMonth').value;
+  let csv='Invoice,Tgl,Jam,Klien,Layanan,Total,Dibayar,Sisa,Status\n';
+  db.book.filter(b=>(b.date||'').startsWith(ym)).forEach(b=>{
+    const t=tot(b);csv+=`"${b.id}","${b.date}","${b.start}-${b.end}","${b.cli}","${b.svc}",${t.total},${t.paid},${t.rem},"${b.stat}"\n`;
+  });
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv]));a.download=`Rekap-${ym}.csv`;a.click();
+}
+
+function openBooking(id=null,preDate=null){
+  $('ebId').value=id||'';$('cAlert').classList.remove('on');
+  if(id){
+    const b=db.book.find(x=>x.id===id);
+    $('mbTitle').textContent='Edit '+b.id;$('bCli').value=b.cli;$('bPhone').value=b.phone||'';$('bDate').value=b.date;
+    $('bStart').value=b.start||'';$('bEnd').value=b.end||'';$('bLoc').value=b.loc||'';$('bSvc').value=b.svc||'';
+    $('bMPrice').value=b.mPrice||0;$('bDisc').value=b.disc||0;$('bDp').value=b.dp||0;$('bStat').value=b.stat;$('bNote').value=b.note||'';
+    tRents=JSON.parse(JSON.stringify(b.rents||[]));
+  }else{
+    $('mbTitle').textContent='Booking Baru';$('bCli').value='';$('bPhone').value='';$('bDate').value=preDate||iso(new Date());
+    $('bStart').value='06:00';$('bEnd').value='09:00';$('bLoc').value='';$('bSvc').value='';
+    $('bMPrice').value=0;$('bDisc').value=0;$('bDp').value=0;$('bStat').value='DP';$('bNote').value='';tRents=[];
+  }
+  renderRents();calcB();chkConflict();openM('mBook');
+}
+
+function addRent(){
+  if(!db.inv.length)return toast('Tambah item di menu Sewa dulu.');
+  const i=db.inv[0],d=$('bDate').value||iso(new Date());
+  tRents.push({id:i.id,name:i.name,qty:1,price:i.price,rs:d,re:d});
+  renderRents();calcB();chkConflict();
+}
+
+function renderRents(){
+  $('rRows').innerHTML=tRents.map((r,idx)=>`
+    <div style="display:grid;grid-template-columns:2fr 60px 95px 1fr 1fr auto;gap:6px;align-items:center">
+      <select onchange="const i=db.inv.find(x=>x.id===this.value);tRents[${idx}].id=i.id;tRents[${idx}].name=i.name;tRents[${idx}].price=i.price;renderRents();calcB();chkConflict()">
+        ${db.inv.map(i=>`<option value="${i.id}" ${i.id===r.id?'selected':''}>${esc(i.name)} (${i.size||'-'})</option>`).join('')}
+      </select>
+      <input type="number" min="1" value="${r.qty}" onchange="tRents[${idx}].qty=+this.value;calcB();chkConflict()">
+      <input type="number" value="${r.price}" oninput="tRents[${idx}].price=+this.value;calcB()">
+      <input type="date" value="${r.rs}" onchange="tRents[${idx}].rs=this.value;chkConflict()">
+      <input type="date" value="${r.re}" onchange="tRents[${idx}].re=this.value;chkConflict()">
+      <button type="button" class="btn btn-sm btn-d" onclick="tRents.splice(${idx},1);renderRents();calcB();chkConflict()">&times;</button>
+    </div>`).join('')||'<div style="font-size:12px;color:var(--mut)">Belum ada item sewa.</div>';
+}
+
+function calcB(){
+  const m=+$('bMPrice').value||0, r=tRents.reduce((s,x)=>s+(+x.price||0)*(+x.qty||1),0), d=+$('bDisc').value||0;
+  const total=Math.max(0,m+r-d), dp=$('bStat').value==='Lunas'?total:(+$('bDp').value||0);
+  $('bTot').textContent=rp(total);$('bRem').textContent=rp($('bStat').value==='Batal'?0:Math.max(0,total-dp));
+}
+
+function chkConflict(){
+  const eid=$('ebId').value, dt=$('bDate').value, s=tMin($('bStart').value), e=tMin($('bEnd').value), w=[];
+  if(dt&&s!==null&&e!==null){
+    if(e<=s)w.push('Jam selesai harus lebih besar dari jam mulai.');
+    db.book.filter(b=>b.id!==eid&&b.stat!=='Batal'&&b.date===dt).forEach(o=>{
+      const os=tMin(o.start),oe=tMin(o.end);
+      if(os!==null&&oe!==null&&s<oe&&os<e)w.push(`<b>BENTROK MAKEUP!</b> Sama dengan <b>${esc(o.cli)}</b> (${o.start}-${o.end})`);
+    });
+  }
+  tRents.forEach(r=>{
+    const inv=db.inv.find(x=>x.id===r.id);if(!inv)return;
+    const sa=r.rs||dt,ea=r.re||dt;let used=0;
+    db.book.filter(b=>b.id!==eid&&b.stat!=='Batal').forEach(b=>(b.rents||[]).forEach(br=>{
+      if(br.id===r.id&&(sa<=(br.re||b.date))&&((br.rs||b.date)<=ea))used+=+br.qty||1;
+    }));
+    if(used+(+r.qty||1)>+inv.stock)w.push(`<b>BENTROK STOK SEWA (${esc(inv.name)})!</b> Stok ${inv.stock}, sudah dipakai ${used}.`);
+  });
+  const box=$('cAlert');
+  if(w.length){box.innerHTML='⚠️ '+w.join('<br>⚠️ ');box.classList.add('on')}else box.classList.remove('on');
+}
+
+function saveBook(){
+  const cli=$('bCli').value.trim(), date=$('bDate').value;
+  if(!cli||!date)return toast('Nama klien & tanggal wajib diisi!');
+  const eid=$('ebId').value;
+  const obj={id:eid||'INV-'+String(Date.now()).slice(-5),cli,phone:$('bPhone').value.trim(),date,start:$('bStart').value,end:$('bEnd').value,loc:$('bLoc').value.trim(),svc:$('bSvc').value.trim(),mPrice:+$('bMPrice').value||0,rents:JSON.parse(JSON.stringify(tRents)),disc:+$('bDisc').value||0,dp:+$('bDp').value||0,stat:$('bStat').value,note:$('bNote').value.trim()};
+  if(eid){const i=db.book.findIndex(x=>x.id===eid);if(i>-1)db.book[i]=obj}else db.book.push(obj);
+  save();closeM('mBook');allUI();toast('Booking tersimpan aman!');
+}
+
+function delBook(id){if(!confirm('Hapus booking ini?'))return;db.book=db.book.filter(x=>x.id!==id);save();allUI()}
+
+function renderBooks(){
+  const q=($('qBook').value||'').toLowerCase(), fs=$('fStat').value;
+  const list=db.book.filter(b=>(fs==='ALL'||b.stat===fs)&&(!q||`${b.cli} ${b.svc} ${b.loc}`.toLowerCase().includes(q))).sort((a,b)=>b.date.localeCompare(a.date));
+  $('tBooks').innerHTML=list.map(b=>{
+    const t=tot(b), bc=b.stat==='Lunas'?'b-ok':b.stat==='Batal'?'b-no':'b-dp';
+    return `<tr>
+      <td><b>${b.date}</b><br><small style="color:var(--mut)">${b.start||'-'}-${b.end||'-'}</small></td>
+      <td><b>${esc(b.cli)}</b><br><small style="color:var(--mut)">${esc(b.loc)}</small></td>
+      <td>${esc(b.svc||'Sewa')}<br>${(b.rents||[]).map(r=>`<span class="bdg b-pk">${esc(r.name)} x${r.qty}</span>`).join(' ')}</td>
+      <td><b style="color:var(--rg2)">${rp(t.total)}</b><br><small style="color:var(--blush)">Sisa: ${rp(t.rem)}</small></td>
+      <td><span class="bdg ${bc}">${b.stat}</span></td>
+      <td><div style="display:flex;gap:4px;flex-wrap:wrap"><button class="btn btn-sm btn-g" onclick="openInvPrint('${b.id}')">Invoice</button><button class="btn btn-sm btn-o" onclick="openBooking('${b.id}')">Edit</button><button class="btn btn-sm btn-d" onclick="delBook('${b.id}')">Hapus</button></div></td>
+    </tr>`;
+  }).join('')||'<tr><td colspan="6" style="text-align:center;color:var(--mut)">Kosong</td></tr>';
+}
+
+function openInvPrint(id){
+  const b=db.book.find(x=>x.id===id), s=db.set, t=tot(b);
+  let rows='';
+  if(b.svc||t.m)rows+=`<tr><td><b>Jasa Makeup:</b> ${esc(b.svc)} (${b.date} ${b.start}-${b.end})</td><td>1</td><td align="right">${rp(t.m)}</td></tr>`;
+  (b.rents||[]).forEach(r=>rows+=`<tr><td><b>Sewa:</b> ${esc(r.name)} (${r.rs} s/d ${r.re})</td><td>${r.qty}</td><td align="right">${rp(r.price*r.qty)}</td></tr>`);
+  $('invArea').innerHTML=`
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-bottom:2px solid #b76e79;padding-bottom:10px;margin-bottom:12px">
+      <div><h2 style="margin:0;color:#4a252d">${esc(s.name)}</h2><small>${esc(s.addr)} | IG: ${esc(s.ig)}</small></div>
+      <div style="text-align:right"><b style="color:#b76e79;font-size:18px">INVOICE ${esc(b.id)}</b><br><small>Status: <b>${b.stat}</b></small></div>
+    </div>
+    <div style="margin-bottom:12px"><b>Klien:</b> ${esc(b.cli)} (${esc(b.phone)}) • Lokasi: ${esc(b.loc)}</div>
+    <table style="margin-bottom:14px"><thead><tr><th>Deskripsi</th><th>Qty</th><th style="text-align:right">Subtotal</th></tr></thead><tbody>${rows}</tbody></table>
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px">
+      <div style="font-size:12px;flex:1"><b>Transfer:</b> ${esc(s.bank)}<br><br><b>Ketentuan:</b><br><span style="white-space:pre-line">${esc(s.terms)}</span></div>
+      <div style="width:230px;background:#fdf3f5;padding:12px;border-radius:8px;border:1px solid #e6b2ba;font-size:13px">
+        <div class="row" style="margin:0 0 4px"><span>Total:</span><b>${rp(t.total)}</b></div>
+        <div class="row" style="margin:0 0 4px"><span>Dibayar/DP:</span><span>${rp(t.paid)}</span></div>
+        <div class="row" style="margin:0;color:#9c3b4a;border-top:1px dashed #b76e79;padding-top:6px"><b>Sisa:</b><b>${rp(t.rem)}</b></div>
+      </div>
+    </div>`;
+  $('btnWaInv').onclick=()=>{
+    let ph=(b.phone||'').replace(/\D/g,'');if(ph.startsWith('0'))ph='62'+ph.slice(1);
+    const msg=`Halo Kak ${b.cli}, berikut Invoice *${s.name}* (${b.id}):\nTgl: ${b.date}\nTotal: *${rp(t.total)}*\nDP/Masuk: ${rp(t.paid)}\nSisa: *${rp(t.rem)}*\nTransfer: ${s.bank}`;
+    window.open(`https://wa.me/${ph}?text=${encodeURIComponent(msg)}`,'_blank');
+  };
+  openM('mInvPrint');
+}
+
+function mvCal(d){cM+=d;if(cM<0){cM=11;cY--}if(cM>11){cM=0;cY++}renderCal()}
+function renderCal(){
+  const dt=new Date(cY,cM,1), fd=(dt.getDay()+6)%7, dim=new Date(cY,cM+1,0).getDate(), tod=iso(new Date());
+  $('cTitle').textContent=dt.toLocaleDateString('id-ID',{month:'long',year:'numeric'});
+  let h='';for(let i=0;i<fd;i++)h+='<div></div>';
+  for(let d=1;d<=dim;d++){
+    const ds=`${cY}-${String(cM+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const jobs=db.book.filter(b=>b.stat!=='Batal'&&b.date===ds);
+    h+=`<div class="cal-c ${ds===tod?'tod':''} ${ds===selDate?'sel':''}" onclick="selDate='${ds}';renderCal()"><b>${d}</b>${jobs.slice(0,2).map(j=>`<div class="cal-dot">${j.start||''} ${esc(j.cli)}</div>`).join('')}</div>`;
+  }
+  $('cGrid').innerHTML=h;
+  $('cSelTitle').textContent='Jadwal '+selDate;
+  const list=db.book.filter(b=>b.stat!=='Batal'&&b.date===selDate);
+  $('cSelList').innerHTML=list.map(j=>`<div style="padding:8px;background:#140c0f;border:1px solid rgba(201,123,132,.3);border-radius:8px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center"><div><b style="color:var(--rg2)">${esc(j.cli)}</b> <small style="color:var(--blush)">${j.start}-${j.end}</small><br><small>${esc(j.svc||'Sewa')}</small></div><button class="btn btn-sm btn-o" onclick="openBooking('${j.id}')">Edit</button></div>`).join('')||'<small style="color:var(--mut)">Tanggal kosong (Open Slot)</small>';
+}
+
+function openStory(){$('stMonth').value=`${cY}-${String(cM+1).padStart(2,'0')}`;openM('mStory');setTimeout(drawStory,40)}
+function drawStory(){
+  const c=$('stCanvas'),x=c.getContext('2d'),W=1080,H=1920,ym=$('stMonth').value,lim=+$('stLimit').value||2,[y,m]=ym.split('-').map(Number);
+  const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#140a0e');g.addColorStop(.5,'#2a151d');g.addColorStop(1,'#11090c');
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  const glow=x.createRadialGradient(880,260,20,880,260,520);glow.addColorStop(0,'rgba(245,205,210,.22)');glow.addColorStop(1,'rgba(245,205,210,0)');
+  x.fillStyle=glow;x.fillRect(0,0,W,H);
+  x.strokeStyle='#c97b84';x.lineWidth=4;x.strokeRect(46,46,W-92,H-92);
+  x.strokeStyle='rgba(245,205,210,.45)';x.lineWidth=2;x.strokeRect(62,62,W-124,H-124);
+  x.textAlign='center';x.fillStyle='#eab8bf';x.font='bold 32px sans-serif';x.fillText((db.set.name||'MUA STUDIO').toUpperCase(),W/2,165);
+  x.fillStyle='#f5cdd2';x.font='bold 64px Georgia';x.fillText('BOOKING SCHEDULE',W/2,250);
+  x.fillStyle='#fff';x.font='34px sans-serif';x.fillText(new Date(y,m-1,1).toLocaleDateString('id-ID',{month:'long',year:'numeric'}).toUpperCase(),W/2,315);
+  const dh=['SEN','SEL','RAB','KAM','JUM','SAB','MIN'],sx=95,cw=120,ch=148,gp=12,sy=430;
+  x.font='bold 26px sans-serif';dh.forEach((d,i)=>{x.fillStyle=i>4?'#f5cdd2':'#c97b84';x.fillText(d,sx+i*(cw+gp)+cw/2,sy)});
+  const fd=(new Date(y,m-1,1).getDay()+6)%7,dim=new Date(y,m,0).getDate();let r=0,col=fd;
+  for(let d=1;d<=dim;d++){
+    const ds=`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`,cnt=db.book.filter(b=>b.stat!=='Batal'&&b.date===ds).length;
+    const px=sx+col*(cw+gp),py=sy+34+r*(ch+gp);
+    x.beginPath();x.roundRect(px,py,cw,ch,16);
+    x.fillStyle=cnt>=lim?'rgba(201,123,132,.32)':cnt>0?'rgba(245,205,210,.22)':'rgba(255,255,255,.05)';x.fill();
+    x.strokeStyle=cnt>=lim?'#c97b84':cnt>0?'#f5cdd2':'rgba(255,255,255,.16)';x.lineWidth=2.5;x.stroke();
+    x.fillStyle='#fff';x.font='bold 38px sans-serif';x.fillText(d,px+cw/2,py+58);
+    x.fillStyle=cnt>=lim?'#f5cdd2':cnt>0?'#eab8bf':'#68e3aa';x.font='bold 20px sans-serif';
+    x.fillText(cnt>=lim?'FULL':cnt>0?'BOOKED':'OPEN',px+cw/2,py+108);
+    if(++col>6){col=0;r++}
+  }
+  x.fillStyle='#f5cdd2';x.font='bold 34px Georgia';x.fillText('DM / WhatsApp untuk Booking Slot',W/2,1630);
+  x.fillStyle='#fff';x.font='28px sans-serif';x.fillText(`IG: ${db.set.ig}  |  WA: ${db.set.wa}`,W/2,1690);
+}
+function dlStory(){const a=document.createElement('a');a.download='Story-Jadwal-Rosegold.png';a.href=$('stCanvas').toDataURL('image/png');a.click()}
+
+function openInv(id=null){
+  $('eiId').value=id||'';
+  if(id){const i=db.inv.find(x=>x.id===id);$('iName').value=i.name;$('iCat').value=i.cat;$('iSize').value=i.size;$('iPrice').value=i.price;$('iStock').value=i.stock;$('iImg').value=i.img||''}
+  else{$('iName').value='';$('iSize').value='';$('iPrice').value=300000;$('iStock').value=1;$('iImg').value=''}
+  openM('mInv');
+}
+function saveInv(){
+  const name=$('iName').value.trim();if(!name)return toast('Nama item wajib diisi!');
+  const id=$('eiId').value, obj={id:id||'i'+Date.now(),name,cat:$('iCat').value,size:$('iSize').value,price:+$('iPrice').value||0,stock:+$('iStock').value||1,img:$('iImg').value};
+  if(id){const x=db.inv.findIndex(i=>i.id===id);if(x>-1)db.inv[x]=obj}else db.inv.push(obj);
+  save();closeM('mInv');renderInv();
+}
+function renderInv(){
+  $('gInv').innerHTML=db.inv.map(i=>`<div class="card" style="margin:0">${i.img?`<img class="thumb" src="${i.img}" onclick="$('zImg').src='${i.img}';openM('mZoom')">`:''}<div class="row" style="margin:8px 0 4px"><span class="bdg b-pk">${esc(i.cat)}</span><small>Stok: <b>${i.stock}</b></small></div><b>${esc(i.name)}</b><div style="font-size:12px;color:var(--mut)">Size: ${esc(i.size||'-')}</div><div style="color:var(--rg2);font-weight:700;margin:6px 0">${rp(i.price)}</div><div style="display:flex;gap:6px"><button class="btn btn-sm btn-o" onclick="openInv('${i.id}')">Edit</button><button class="btn btn-sm btn-d" onclick="if(confirm('Hapus?')){db.inv=db.inv.filter(x=>x.id!=='${i.id}');save();renderInv()}">Hapus</button></div></div>`).join('');
+}
+
+function savePort(){
+  const t=$('ptTitle').value.trim(),img=$('ptImg').value;if(!t||!img)return toast('Judul & foto wajib!');
+  db.port.unshift({id:'p'+Date.now(),title:t,cat:$('ptCat').value,img});
+  save();closeM('mPort');renderPort();
+}
+function renderPort(){
+  $('gPort').innerHTML=db.port.map(p=>`<div class="card" style="margin:0"><img class="thumb" src="${p.img}" onclick="$('zImg').src='${p.img}';openM('mZoom')"><div class="row" style="margin:8px 0 0"><div><span class="bdg b-dp">${esc(p.cat)}</span><div style="font-weight:600;margin-top:4px">${esc(p.title)}</div></div><button class="btn btn-sm btn-d" onclick="db.port=db.port.filter(x=>x.id!=='${p.id}');save();renderPort()">Hapus</button></div></div>`).join('')||'<div class="card" style="grid-column:1/-1;color:var(--mut);text-align:center">Belum ada foto portofolio. Klik + Upload Karya.</div>';
+}
+
+function upImg(ev,tid){
+  const f=ev.target.files[0];if(!f)return;
+  const rd=new FileReader();rd.onload=e=>{const im=new Image();im.onload=()=>{const s=Math.min(1,600/im.width),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);$(tid).value=c.toDataURL('image/jpeg',.72);toast('Foto siap disimpan!')};im.src=e.target.result};rd.readAsDataURL(f);
+}
+
+function loadSet(){const s=db.set;$('bName').textContent=s.name;$('bLogo').textContent=(s.name||'R')[0];$('pName').value=s.name;$('pIg').value=s.ig;$('pWa').value=s.wa;$('pBank').value=s.bank;$('pAddr').value=s.addr;$('pTerms').value=s.terms}
+function saveSet(){db.set={name:$('pName').value,ig:$('pIg').value,wa:$('pWa').value,bank:$('pBank').value,addr:$('pAddr').value,terms:$('pTerms').value};save();loadSet();toast('Profil disimpan!')}
+function resetDemo(){if(confirm('Reset data ke contoh awal?')){db=defData();save();allUI()}}
+
+// ==================== BRANKAS BACKUP & RESTORE ====================
+function markBackedUp(){
+  db.lastBackup=new Date().toLocaleString('id-ID');
+  db.dirty=false;
+  saveSafeData();
+}
+async function backupShare(){
+  const name=`Backup-MUA-${iso(new Date())}.json`;
+  const file=new File([JSON.stringify(db,null,2)],name,{type:'application/json'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+    try{await navigator.share({files:[file],title:'Cadangan Data GlamMUA'});markBackedUp();toast('Cadangan berhasil dibagikan/disimpan!');return}catch{}
+  }
+  backupDownload();
+}
+function backupDownload(){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));
+  a.download=`Backup-MUA-${iso(new Date())}.json`;
+  a.click();
+  markBackedUp();
+  toast('File cadangan terunduh! Simpan ke GDrive / WA Anda.');
+}
+function restoreBackup(ev){
+  const f=ev.target.files[0];if(!f)return;
+  const r=new FileReader();r.onload=e=>{
+    try{const d=JSON.parse(e.target.result);if(!d.book)throw 0;db=d;db.dirty=false;saveSafeData();allUI();closeM('mVault');toast('Semua data berhasil dipulihkan!')}
+    catch{toast('File cadangan tidak valid.')}
+  };r.readAsText(f);
+}
+
+function allUI(){loadSet();renderDash();renderBooks();renderCal();renderInv();renderPort();updBackupUI()}
+window.addEventListener('DOMContentLoaded',async()=>{
+  db=await loadSafeData();
+  allUI();
+});
+</script>
+</body>
+</html>
