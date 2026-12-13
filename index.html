@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="theme-color" content="#140d10">
-<title>GlamMUA Rosegold — Safe Data Manager</title>
+<title>GlamMUA Rosegold — Safe Data &amp; Pricelist</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -20,7 +20,7 @@ h1,h2,h3,.serif{font-family:'Playfair Display',serif}
 .logo{width:35px;height:35px;border-radius:10px;background:var(--rg-grad);color:#1a0d11;display:grid;place-items:center;font-weight:700;font-family:'Playfair Display',serif;box-shadow:0 3px 12px rgba(183,110,121,.4);flex-shrink:0}
 .wrap{max-width:1100px;margin:auto;padding:16px}
 .nav{position:fixed;bottom:0;left:0;right:0;z-index:40;background:#160d11;border-top:1px solid rgba(201,123,132,.38);display:flex;justify-content:space-around;padding:6px 2px}
-.nav button{background:none;border:none;color:var(--mut);font-size:11px;padding:6px 8px;border-radius:10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.nav button{background:none;border:none;color:var(--mut);font-size:10px;padding:6px 6px;border-radius:10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
 .nav button.on{color:var(--rg2);background:rgba(201,123,132,.18);font-weight:600}
 .sec{display:none}.sec.on{display:block}
 .row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px}
@@ -46,6 +46,9 @@ td{padding:10px;border-top:1px solid rgba(255,255,255,.06);vertical-align:middle
 .bdg{padding:3px 9px;border-radius:99px;font-size:11px;font-weight:600;display:inline-block}
 .b-ok{background:rgba(104,227,170,.16);color:var(--ok)}.b-dp{background:rgba(201,123,132,.24);color:var(--rg2)}
 .b-no{background:rgba(255,117,136,.16);color:#ffa4b1}.b-pk{background:rgba(234,184,191,.16);color:var(--blush2)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tab{background:var(--el);border:1px solid rgba(201,123,132,.22);color:var(--mut);padding:6px 12px;border-radius:99px;font-size:12px;cursor:pointer}
+.tab.on{background:rgba(201,123,132,.25);border-color:var(--rg2);color:var(--rg2);font-weight:600}
 .alert{display:none;background:rgba(255,117,136,.14);border:1px solid var(--bad);color:#ffc2cb;padding:10px 12px;border-radius:10px;font-size:12.5px;margin-bottom:12px}
 .alert.on{display:block}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
@@ -57,7 +60,7 @@ td{padding:10px;border-top:1px solid rgba(255,255,255,.06);vertical-align:middle
 .thumb{width:100%;height:190px;object-fit:cover;border-radius:10px;background:#0b0709;cursor:pointer}
 .modal{position:fixed;inset:0;background:rgba(8,4,6,.86);z-index:80;display:none;align-items:center;justify-content:center;padding:12px;overflow-y:auto}
 .modal.on{display:flex}
-.mbox{background:var(--card);border:1px solid var(--rg);border-radius:16px;width:100%;max-width:660px;max-height:92vh;overflow-y:auto;padding:18px}
+.mbox{background:var(--card);border:1px solid var(--rg);border-radius:16px;width:100%;max-width:680px;max-height:92vh;overflow-y:auto;padding:18px}
 .inv{background:#fffafa;color:#241519;padding:24px;border-radius:10px;border-top:6px solid #b76e79}
 .inv th{background:#4a252d;color:#f8dce0}.inv td{border-top:1px solid #f2e4e7;color:#2c1b20}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--warn);display:inline-block}.dot.ok{background:var(--ok)}
@@ -72,24 +75,23 @@ td{padding:10px;border-top:1px solid rgba(255,255,255,.06);vertical-align:middle
 
 <header class="top">
   <div class="brand">
-    <div class="logo" id="bLogo">R</div>
+    <div class="logo" id="bLogo">D</div>
     <div>
-      <div class="serif" style="color:var(--rg2);font-weight:700;font-size:15px" id="bName">Rosé Glam Studio</div>
+      <div class="serif" style="color:var(--rg2);font-weight:700;font-size:15px" id="bName">Dhea MUA Studio</div>
       <div style="font-size:10.5px;color:var(--blush)" id="safeStatus"><span class="dot" id="sDot"></span> Tersimpan di Perangkat</div>
     </div>
   </div>
   <div style="display:flex;gap:6px">
-    <button class="btn btn-sm btn-o" onclick="openM('mVault')">🔒 Brankas Data</button>
+    <button class="btn btn-sm btn-o" onclick="openM('mVault')">🔒 Brankas</button>
     <button class="btn btn-sm btn-g" onclick="openBooking()">+ Booking</button>
   </div>
 </header>
 
 <main class="wrap">
-  <!-- Safe Data Banner -->
   <div class="safe-banner" id="backupBanner">
     <div>
       <b style="color:var(--rg2)" id="bkBannerTitle">Data tersimpan aman di perangkat ini</b>
-      <div style="font-size:11.5px;color:var(--mut)" id="bkBannerSub">Simpan cadangan ke Google Drive / WA diri sendiri agar aman jika ganti HP.</div>
+      <div style="font-size:11.5px;color:var(--mut)" id="bkBannerSub">Simpan cadangan ke iCloud / Google Drive / WA diri sendiri agar aman.</div>
     </div>
     <button class="btn btn-sm btn-p" onclick="openM('mVault')">Backup Sekarang</button>
   </div>
@@ -97,17 +99,17 @@ td{padding:10px;border-top:1px solid rgba(255,255,255,.06);vertical-align:middle
   <!-- 1. OMSET & REKAP -->
   <section id="v-dash" class="sec on">
     <div class="row">
-      <div><h2 style="color:var(--rg2)">Omset &amp; Rekapan</h2><div style="font-size:12px;color:var(--mut)">Laporan bulanan makeup &amp; persewaan</div></div>
+      <div><h2 style="color:var(--rg2)">Omset &amp; Rekapan</h2><div style="font-size:12px;color:var(--mut)">Laporan bulanan makeup, add-on &amp; sewa</div></div>
       <div style="display:flex;gap:8px"><input type="month" id="dMonth" style="width:auto" onchange="renderDash()"><button class="btn btn-sm btn-p" onclick="expCSV()">Export Excel</button></div>
     </div>
     <div class="grid">
-      <div class="card"><div style="font-size:11px;color:var(--mut)">OMSET BULAN INI</div><div class="stat-v" id="sOmset">Rp 0</div><div class="stat-s" id="sSplit">Makeup: Rp 0 | Sewa: Rp 0</div></div>
+      <div class="card"><div style="font-size:11px;color:var(--mut)">OMSET BULAN INI</div><div class="stat-v" id="sOmset">Rp 0</div><div class="stat-s" id="sSplit">Makeup/Add-on: Rp 0 | Sewa: Rp 0</div></div>
       <div class="card"><div style="font-size:11px;color:var(--mut)">UANG MASUK (DP/LUNAS)</div><div class="stat-v" style="color:var(--ok)" id="sCash">Rp 0</div><div class="stat-s" id="sPiutang">Piutang: Rp 0</div></div>
       <div class="card"><div style="font-size:11px;color:var(--mut)">REKAP JOB</div><div class="stat-v" id="sJobs">0 Job</div><div class="stat-s" id="sNext">Terdekat: -</div></div>
     </div>
     <div class="card">
       <h3 style="color:var(--blush2);margin-bottom:10px;font-size:16px">Rekapan Job Bulan Ini</h3>
-      <div class="tbl-w"><table><thead><tr><th>Tgl &amp; Jam</th><th>Klien</th><th>Layanan</th><th>Total</th><th>Status</th></tr></thead><tbody id="dRecap"></tbody></table></div>
+      <div class="tbl-w"><table><thead><tr><th>Tgl &amp; Jam</th><th>Klien</th><th>Layanan &amp; Add-on</th><th>Total</th><th>Status</th></tr></thead><tbody id="dRecap"></tbody></table></div>
     </div>
   </section>
 
@@ -120,7 +122,7 @@ td{padding:10px;border-top:1px solid rgba(255,255,255,.06);vertical-align:middle
         <select id="fStat" style="width:auto" onchange="renderBooks()"><option value="ALL">Semua</option><option value="DP">DP</option><option value="Lunas">Lunas</option><option value="Batal">Batal</option></select>
       </div>
     </div>
-    <div class="card"><div class="tbl-w"><table><thead><tr><th>Tgl/Jam</th><th>Klien</th><th>Makeup &amp; Sewa</th><th>Tagihan</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="tBooks"></tbody></table></div></div>
+    <div class="card"><div class="tbl-w"><table><thead><tr><th>Tgl/Jam</th><th>Klien</th><th>Makeup, Add-on &amp; Sewa</th><th>Tagihan</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="tBooks"></tbody></table></div></div>
   </section>
 
   <!-- 3. KALENDER & STORY IG -->
@@ -143,7 +145,25 @@ td{padding:10px;border-top:1px solid rgba(255,255,255,.06);vertical-align:middle
     </div>
   </section>
 
-  <!-- 4. SEWA KEBAYA & HEELS -->
+  <!-- 4. PRICELIST & ADD-ONS (HAIRDO, FAKENAIL, DLL) -->
+  <section id="v-price" class="sec">
+    <div class="row">
+      <div><h2 style="color:var(--rg2)">Pricelist &amp; Tambahan (Add-on)</h2><div style="font-size:12px;color:var(--mut)">Atur harga paket makeup, hairdo, fakenail, hijabdo, retouch, dll</div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-sm btn-p" onclick="copyPricelistWA()">📋 Salin Pricelist ke WA</button>
+        <button class="btn btn-sm btn-g" onclick="openPrice()">+ Tambah Pricelist</button>
+      </div>
+    </div>
+    <div class="tabs" id="plTabs">
+      <button class="tab on" onclick="setPlFilter('ALL',this)">Semua</button>
+      <button class="tab" onclick="setPlFilter('Paket Makeup',this)">Paket Makeup</button>
+      <button class="tab" onclick="setPlFilter('Add-on',this)">Add-on (Hairdo, Fakenail, dll)</button>
+      <button class="tab" onclick="setPlFilter('Transport & Lainnya',this)">Transport &amp; Lainnya</button>
+    </div>
+    <div class="grid3" id="gPrice"></div>
+  </section>
+
+  <!-- 5. SEWA KEBAYA & HEELS -->
   <section id="v-inv" class="sec">
     <div class="row">
       <h2 style="color:var(--rg2)">Sewa Kebaya, Heels &amp; Lainnya</h2>
@@ -152,7 +172,7 @@ td{padding:10px;border-top:1px solid rgba(255,255,255,.06);vertical-align:middle
     <div class="grid3" id="gInv"></div>
   </section>
 
-  <!-- 5. PORTOFOLIO & STUDIO -->
+  <!-- 6. PORTOFOLIO & STUDIO -->
   <section id="v-port" class="sec">
     <div class="row">
       <h2 style="color:var(--rg2)">Portofolio &amp; Profil Studio</h2>
@@ -182,6 +202,7 @@ td{padding:10px;border-top:1px solid rgba(255,255,255,.06);vertical-align:middle
   <button class="on" data-v="dash" onclick="go('dash')"><span>📊</span>Omset</button>
   <button data-v="book" onclick="go('book')"><span>💄</span>Booking</button>
   <button data-v="cal" onclick="go('cal')"><span>📅</span>Kalender</button>
+  <button data-v="price" onclick="go('price')"><span>🏷️</span>Pricelist</button>
   <button data-v="inv" onclick="go('inv')"><span>👗</span>Sewa</button>
   <button data-v="port" onclick="go('port')"><span>✨</span>Porto</button>
 </nav>
@@ -197,12 +218,27 @@ td{padding:10px;border-top:1px solid rgba(255,255,255,.06);vertical-align:middle
     <div><label>Tanggal Acara *</label><input type="date" id="bDate" onchange="chkConflict()"></div>
     <div><label>Jam (Mulai - Selesai)</label><div style="display:flex;gap:6px"><input type="time" id="bStart" onchange="chkConflict()"><input type="time" id="bEnd" onchange="chkConflict()"></div></div>
     <div class="full"><label>Lokasi</label><input id="bLoc"></div>
-    <div><label>Layanan Makeup</label><input id="bSvc" placeholder="Akad / Wisuda / Lamaran"></div>
+
+    <!-- Pilih Paket dari Pricelist -->
+    <div class="full">
+      <label>Pilih Cepat Paket Makeup (dari Pricelist)</label>
+      <select id="bPkgSelect" onchange="pickPkg(this.value)"></select>
+    </div>
+    <div><label>Nama Layanan Makeup</label><input id="bSvc" placeholder="Akad / Wisuda / Lamaran"></div>
     <div><label>Harga Makeup (Rp)</label><input type="number" id="bMPrice" value="0" oninput="calcB()"></div>
+
+    <!-- Tambahan / Add-ons (Hairdo, Fakenail, dll) -->
+    <div class="full" style="background:#140c0f;padding:10px;border-radius:10px;border:1px solid rgba(245,205,210,.3)">
+      <div class="row" style="margin-bottom:8px"><label style="margin:0;color:var(--rg2)">Tambahan / Add-on (Hairdo, Fakenail, Softlens, dll)</label><button type="button" class="btn btn-sm btn-g" onclick="addAddon()">+ Add-on</button></div>
+      <div id="aRows" style="display:flex;flex-direction:column;gap:8px"></div>
+    </div>
+
+    <!-- Item Sewa -->
     <div class="full" style="background:#140c0f;padding:10px;border-radius:10px;border:1px solid rgba(201,123,132,.3)">
-      <div class="row" style="margin-bottom:8px"><label style="margin:0">Item Sewa (Kebaya/Heels)</label><button type="button" class="btn btn-sm btn-p" onclick="addRent()">+ Item</button></div>
+      <div class="row" style="margin-bottom:8px"><label style="margin:0">Item Sewa (Kebaya/Heels)</label><button type="button" class="btn btn-sm btn-p" onclick="addRent()">+ Sewa</button></div>
       <div id="rRows" style="display:flex;flex-direction:column;gap:8px"></div>
     </div>
+
     <div><label>Diskon (Rp)</label><input type="number" id="bDisc" value="0" oninput="calcB()"></div>
     <div><label>DP / Dibayar (Rp)</label><input type="number" id="bDp" value="0" oninput="calcB()"></div>
     <div><label>Status</label><select id="bStat" onchange="calcB()"><option value="DP">DP</option><option value="Lunas">Lunas</option><option value="Batal">Batal</option></select></div>
@@ -213,6 +249,19 @@ td{padding:10px;border-top:1px solid rgba(255,255,255,.06);vertical-align:middle
     <button class="btn btn-o" onclick="closeM('mBook')">Batal</button>
     <button class="btn btn-g" onclick="saveBook()">Simpan</button>
   </div>
+</div></div>
+
+<!-- MODAL PRICELIST -->
+<div class="modal" id="mPrice"><div class="mbox" style="max-width:460px">
+  <div class="row"><h3 style="color:var(--rg2)" id="mpTitle">Tambah Pricelist</h3><button class="btn btn-sm btn-o" onclick="closeM('mPrice')">&times;</button></div>
+  <input type="hidden" id="epId">
+  <div class="fg">
+    <div class="full"><label>Nama Layanan / Add-on *</label><input id="plName" placeholder="Contoh: Hairdo Modern / Fakenail / Hijabdo"></div>
+    <div><label>Kategori</label><select id="plCat"><option>Add-on</option><option>Paket Makeup</option><option>Transport &amp; Lainnya</option></select></div>
+    <div><label>Harga (Rp) *</label><input type="number" id="plPrice" value="150000" min="0"></div>
+    <div class="full"><label>Keterangan Singkat</label><input id="plNote" placeholder="Contoh: Free pasang + aksesoris standar"></div>
+  </div>
+  <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px"><button class="btn btn-g" onclick="savePrice()">Simpan Pricelist</button></div>
 </div></div>
 
 <!-- MODAL INVENTORY -->
@@ -258,33 +307,23 @@ td{padding:10px;border-top:1px solid rgba(255,255,255,.06);vertical-align:middle
   <canvas id="stCanvas" width="1080" height="1920" style="width:240px;height:426px;border-radius:14px;border:2px solid var(--rg)"></canvas>
 </div></div>
 
-<!-- MODAL BRANKAS DATA AMAN (MUDAH DIPAHAMI) -->
+<!-- MODAL BRANKAS DATA AMAN -->
 <div class="modal" id="mVault"><div class="mbox" style="max-width:500px">
   <div class="row"><h3 style="color:var(--rg2)">🔒 Brankas &amp; Cadangan Data</h3><button class="btn btn-sm btn-o" onclick="closeM('mVault')">&times;</button></div>
   <div style="background:#140c0f;border:1px solid rgba(201,123,132,.3);padding:12px;border-radius:12px;margin-bottom:14px;font-size:12.5px">
     <div><b>Status Penyimpanan:</b> <span style="color:var(--ok)" id="vaultEngine">Aktif (Kapasitas Besar)</span></div>
     <div style="margin-top:4px;color:var(--mut)" id="vaultLastBk">Terakhir backup file: Belum pernah</div>
   </div>
-
   <p style="font-size:12.5px;color:var(--blush2);margin-bottom:12px;line-height:1.6">
-    Semua data otomatis tersimpan di HP/Laptop ini. Supaya <b>100% aman</b> dan bisa dipindahkan ke HP/Laptop lain kapan saja, simpan 1 file cadangan ke <b>Google Drive</b> atau kirim ke <b>WhatsApp nomor Anda sendiri</b>:
+    Semua data tersimpan otomatis di perangkat ini. Simpan 1 file cadangan ke <b>iCloud Drive / Google Drive / WhatsApp sendiri</b> agar aman jika ganti HP:
   </p>
-
   <div style="display:flex;flex-direction:column;gap:10px">
-    <button class="btn btn-g" onclick="backupShare()" style="padding:12px">
-      📤 Simpan Cadangan ke GDrive / Kirim ke WA
-    </button>
-    <button class="btn btn-o" onclick="backupDownload()" style="padding:11px">
-      💾 Download File Cadangan (.json)
-    </button>
-    <label class="btn btn-p" style="padding:11px;cursor:pointer">
-      📥 Buka / Pulihkan Data dari File Cadangan
-      <input type="file" accept=".json" style="display:none" onchange="restoreBackup(event)">
-    </label>
+    <button class="btn btn-g" onclick="backupShare()" style="padding:12px">📤 Simpan Cadangan ke iCloud / GDrive / WA</button>
+    <button class="btn btn-o" onclick="backupDownload()" style="padding:11px">💾 Download File Cadangan (.json)</button>
+    <label class="btn btn-p" style="padding:11px;cursor:pointer">📥 Buka / Pulihkan Data dari File Cadangan<input type="file" accept=".json" style="display:none" onchange="restoreBackup(event)"></label>
   </div>
 </div></div>
 
-<!-- MODAL LIGHTBOX FOTO -->
 <div class="modal" id="mZoom" onclick="closeM('mZoom')">
   <img id="zImg" src="" style="max-width:92vw;max-height:88vh;border-radius:14px;border:2px solid var(--rg)">
 </div>
@@ -300,9 +339,21 @@ const esc=s=>String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&
 const tMin=t=>t?t.split(':').reduce((h,m)=>+h*60+ +m):null;
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(window._tt);window._tt=setTimeout(()=>t.classList.remove('on'),3200)}
 
-let cY=new Date().getFullYear(),cM=new Date().getMonth(),selDate=iso(new Date()),tRents=[];
+let cY=new Date().getFullYear(),cM=new Date().getMonth(),selDate=iso(new Date()),tRents=[],tAddons=[],plFilter='ALL';
 
-// ==================== INDEXEDDB + FALLBACK STORAGE ====================
+function defPricelist(){
+  return [
+    {id:'pl1',name:'Makeup Akad Nikah / Bridal',cat:'Paket Makeup',price:3500000,note:'Include softlens & retouch 1x'},
+    {id:'pl2',name:'Makeup Lamaran / Engagement',cat:'Paket Makeup',price:1200000,note:'Soft glam + eyelash premium'},
+    {id:'pl3',name:'Makeup Wisuda / Party',cat:'Paket Makeup',price:550000,note:'Tahan 12 jam flawless'},
+    {id:'pl4',name:'Hairdo / Sanggul Modern',cat:'Add-on',price:250000,note:'Include hairpiece standar'},
+    {id:'pl5',name:'Hijabdo Styling',cat:'Add-on',price:150000,note:'Clean look / melati'},
+    {id:'pl6',name:'Fakenail Custom / Press-on',cat:'Add-on',price:150000,note:'Include lem & pasang'},
+    {id:'pl7',name:'Softlens Normal / Minus',cat:'Add-on',price:85000,note:'Free air softlens mini'},
+    {id:'pl8',name:'Retouch / Touch Up',cat:'Add-on',price:500000,note:'Ganti look / tunggu acara'}
+  ];
+}
+
 function openIDB(){
   return new Promise((res,rej)=>{
     if(!window.indexedDB)return rej();
@@ -313,20 +364,19 @@ function openIDB(){
   });
 }
 async function loadSafeData(){
+  let data=null;
   try{
     const idb=await openIDB();
-    const data=await new Promise((res,rej)=>{
-      const tx=idb.transaction(STORE,'readonly');
-      const r=tx.objectStore(STORE).get('main');
-      r.onsuccess=()=>res(r.result||null);
-      r.onerror=()=>rej();
+    data=await new Promise((res,rej)=>{
+      const tx=idb.transaction(STORE,'readonly'),r=tx.objectStore(STORE).get('main');
+      r.onsuccess=()=>res(r.result||null);r.onerror=()=>rej();
     });
-    if(data&&data.book){$('vaultEngine').textContent='IndexedDB Aktif (Aman & Kapasitas Besar)';return data;}
-  }catch{
-    $('vaultEngine').textContent='Mode Browser Lokal';
-  }
-  try{const ls=JSON.parse(localStorage.getItem(LS_KEY)||'null');if(ls&&ls.book)return ls;}catch{}
-  return defData();
+    if(data&&data.book)$('vaultEngine').textContent='IndexedDB Aktif (Aman & Kapasitas Besar)';
+  }catch{$('vaultEngine').textContent='Mode Browser Lokal'}
+  if(!data){try{data=JSON.parse(localStorage.getItem(LS_KEY)||'null')}catch{}}
+  if(!data||!data.book)return defData();
+  if(!data.pricelist)data.pricelist=defPricelist();
+  return data;
 }
 async function saveSafeData(){
   db.dirty=true;
@@ -345,16 +395,17 @@ async function saveSafeData(){
 function defData(){
   const ym=iso(new Date()).slice(0,7);
   return {
-    lastBackup:'', dirty:false,
-    set:{name:'Rosé Glam Studio',ig:'@roseglam.mua',wa:'6281234567890',addr:'Jl. Kemang No. 24, Jakarta',bank:'BCA 8820192831 a.n Rose Studio',terms:'1. DP min 30% untuk kunci tanggal.\n2. Pelunasan max H-1.'},
+    lastBackup:'',dirty:false,
+    set:{name:'Dhea MUA Studio',ig:'@dhea.makeupartist',wa:'6281234567890',addr:'Jakarta',bank:'BCA 8820192831 a.n Dhea Studio',terms:'1. DP min 30% untuk kunci tanggal.\n2. Pelunasan max H-1.'},
+    pricelist:defPricelist(),
     inv:[
       {id:'i1',name:'Kebaya Payet Rosegold',cat:'Kebaya',size:'M',price:650000,stock:1,img:''},
       {id:'i2',name:'Kebaya Blush Pearl',cat:'Kebaya',size:'L',price:550000,stock:2,img:''},
       {id:'i3',name:'Rosegold Heels 9cm',cat:'Heels',size:'38',price:150000,stock:1,img:''}
     ],
     book:[
-      {id:'INV-001',cli:'Kak Clarissa',phone:'081299887766',date:ym+'-14',start:'05:00',end:'08:30',loc:'Hotel Mulia',svc:'Akad Nikah Bridal',mPrice:3500000,rents:[{id:'i1',name:'Kebaya Payet Rosegold',qty:1,price:650000,rs:ym+'-14',re:ym+'-14'}],disc:100000,dp:4050000,stat:'Lunas',note:''},
-      {id:'INV-002',cli:'Kak Amanda',phone:'085611223344',date:ym+'-21',start:'07:00',end:'09:00',loc:'Studio',svc:'Makeup Wisuda',mPrice:550000,rents:[{id:'i2',name:'Kebaya Blush Pearl',qty:1,price:550000,rs:ym+'-21',re:ym+'-21'}],disc:0,dp:400000,stat:'DP',note:''}
+      {id:'INV-001',cli:'Kak Clarissa',phone:'081299887766',date:ym+'-14',start:'05:00',end:'08:30',loc:'Hotel Mulia',svc:'Makeup Akad Nikah / Bridal',mPrice:3500000,addons:[{id:'pl4',name:'Hairdo / Sanggul Modern',qty:1,price:250000},{id:'pl6',name:'Fakenail Custom / Press-on',qty:1,price:150000}],rents:[{id:'i1',name:'Kebaya Payet Rosegold',qty:1,price:650000,rs:ym+'-14',re:ym+'-14'}],disc:100000,dp:4450000,stat:'Lunas',note:''},
+      {id:'INV-002',cli:'Kak Amanda',phone:'085611223344',date:ym+'-21',start:'07:00',end:'09:00',loc:'Studio',svc:'Makeup Wisuda / Party',mPrice:550000,addons:[{id:'pl5',name:'Hijabdo Styling',qty:1,price:150000}],rents:[{id:'i2',name:'Kebaya Blush Pearl',qty:1,price:550000,rs:ym+'-21',re:ym+'-21'}],disc:0,dp:400000,stat:'DP',note:''}
     ],
     port:[]
   };
@@ -364,25 +415,26 @@ let db=defData();
 function save(){saveSafeData()}
 
 function updBackupUI(){
-  const today=iso(new Date());
-  const okToday=db.lastBackup&&db.lastBackup.startsWith(today)&&!db.dirty;
-  $('sDot').classList.toggle('ok',okToday);
+  const today=iso(new Date()), okToday=db.lastBackup&&db.lastBackup.startsWith(today)&&!db.dirty;
   $('safeStatus').innerHTML=`<span class="dot ${okToday?'ok':''}" id="sDot"></span> ${okToday?'Aman & Sudah Backup':'Tersimpan Lokal'}`;
   $('vaultLastBk').textContent='Terakhir backup file: '+(db.lastBackup||'Belum pernah');
   $('bkBannerTitle').textContent=okToday?'Data Aman & Sudah Dicadangkan Hari Ini':'Data tersimpan aman di perangkat ini';
 }
 
 function tot(b){
-  const m=+b.mPrice||0, r=(b.rents||[]).reduce((s,x)=>s+(+x.price||0)*(+x.qty||1),0), d=+b.disc||0;
-  const total=Math.max(0,m+r-d), paid=b.stat==='Lunas'?total:Math.min(total,+b.dp||0);
-  return {m,r,d,total,paid,rem:b.stat==='Batal'?0:Math.max(0,total-paid)};
+  const m=+b.mPrice||0,
+        a=(b.addons||[]).reduce((s,x)=>s+(+x.price||0)*(+x.qty||1),0),
+        r=(b.rents||[]).reduce((s,x)=>s+(+x.price||0)*(+x.qty||1),0),
+        d=+b.disc||0;
+  const total=Math.max(0,m+a+r-d), paid=b.stat==='Lunas'?total:Math.min(total,+b.dp||0);
+  return {m,a,r,d,total,paid,rem:b.stat==='Batal'?0:Math.max(0,total-paid)};
 }
 
 function go(v){
   document.querySelectorAll('.sec').forEach(x=>x.classList.remove('on'));
   $('v-'+v).classList.add('on');
   document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('on',x.dataset.v===v));
-  if(v==='dash')renderDash();if(v==='book')renderBooks();if(v==='cal')renderCal();if(v==='inv')renderInv();if(v==='port')renderPort();
+  if(v==='dash')renderDash();if(v==='book')renderBooks();if(v==='cal')renderCal();if(v==='price')renderPrice();if(v==='inv')renderInv();if(v==='port')renderPort();
 }
 function openM(id){$(id).classList.add('on')}
 function closeM(id){$(id).classList.remove('on')}
@@ -391,44 +443,139 @@ function renderDash(){
   if(!$('dMonth').value)$('dMonth').value=iso(new Date()).slice(0,7);
   const ym=$('dMonth').value;
   const jobs=db.book.filter(b=>b.stat!=='Batal'&&(b.date||'').startsWith(ym));
-  let om=0,omM=0,omS=0,cash=0,piu=0;
-  jobs.forEach(b=>{const t=tot(b);om+=t.total;omM+=t.m;omS+=t.r;cash+=t.paid;piu+=t.rem});
+  let om=0,omMA=0,omS=0,cash=0,piu=0;
+  jobs.forEach(b=>{const t=tot(b);om+=t.total;omMA+=t.m+t.a;omS+=t.r;cash+=t.paid;piu+=t.rem});
   $('sOmset').textContent=rp(om);
-  $('sSplit').textContent=`Makeup: ${rp(omM)} | Sewa: ${rp(omS)}`;
+  $('sSplit').textContent=`Makeup/Add-on: ${rp(omMA)} | Sewa: ${rp(omS)}`;
   $('sCash').textContent=rp(cash);
   $('sPiutang').textContent=`Piutang: ${rp(piu)}`;
   $('sJobs').textContent=`${jobs.length} Job`;
   const nxt=db.book.filter(b=>b.stat!=='Batal'&&b.date>=iso(new Date())).sort((a,b)=>a.date.localeCompare(b.date))[0];
   $('sNext').textContent=nxt?`Terdekat: ${nxt.date} (${nxt.cli})`:'Terdekat: -';
   $('dRecap').innerHTML=jobs.sort((a,b)=>a.date.localeCompare(b.date)).map(b=>{
-    const t=tot(b);
-    return `<tr><td><b>${b.date}</b><br><small style="color:var(--mut)">${b.start||'-'}</small></td><td>${esc(b.cli)}</td><td>${esc(b.svc||'Sewa')}</td><td style="color:var(--rg2)">${rp(t.total)}</td><td><span class="bdg ${b.stat==='Lunas'?'b-ok':'b-dp'}">${b.stat}</span></td></tr>`;
+    const t=tot(b), adds=(b.addons||[]).map(x=>x.name).join(', ');
+    return `<tr><td><b>${b.date}</b><br><small style="color:var(--mut)">${b.start||'-'}</small></td><td>${esc(b.cli)}</td><td>${esc(b.svc||'Sewa')}${adds?`<br><small style="color:var(--blush)">+ ${esc(adds)}</small>`:''}</td><td style="color:var(--rg2)">${rp(t.total)}</td><td><span class="bdg ${b.stat==='Lunas'?'b-ok':'b-dp'}">${b.stat}</span></td></tr>`;
   }).join('')||'<tr><td colspan="5" style="text-align:center;color:var(--mut)">Belum ada job bulan ini</td></tr>';
 }
 
 function expCSV(){
   const ym=$('dMonth').value;
-  let csv='Invoice,Tgl,Jam,Klien,Layanan,Total,Dibayar,Sisa,Status\n';
+  let csv='Invoice,Tgl,Jam,Klien,Layanan,Add-on,Sewa,Total,Dibayar,Sisa,Status\n';
   db.book.filter(b=>(b.date||'').startsWith(ym)).forEach(b=>{
-    const t=tot(b);csv+=`"${b.id}","${b.date}","${b.start}-${b.end}","${b.cli}","${b.svc}",${t.total},${t.paid},${t.rem},"${b.stat}"\n`;
+    const t=tot(b), adds=(b.addons||[]).map(x=>`${x.name} x${x.qty}`).join('; '), rnts=(b.rents||[]).map(x=>`${x.name} x${x.qty}`).join('; ');
+    csv+=`"${b.id}","${b.date}","${b.start}-${b.end}","${b.cli}","${b.svc}","${adds}","${rnts}",${t.total},${t.paid},${t.rem},"${b.stat}"\n`;
   });
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv]));a.download=`Rekap-${ym}.csv`;a.click();
 }
 
+// ==================== PRICELIST & ADD-ONS ====================
+function setPlFilter(cat,btn){
+  plFilter=cat;
+  document.querySelectorAll('#plTabs .tab').forEach(x=>x.classList.remove('on'));
+  btn.classList.add('on');
+  renderPrice();
+}
+function openPrice(id=null){
+  $('epId').value=id||'';
+  if(id){
+    const p=db.pricelist.find(x=>x.id===id);
+    $('mpTitle').textContent='Edit Pricelist';
+    $('plName').value=p.name;$('plCat').value=p.cat;$('plPrice').value=p.price;$('plNote').value=p.note||'';
+  }else{
+    $('mpTitle').textContent='Tambah Pricelist';
+    $('plName').value='';$('plCat').value='Add-on';$('plPrice').value=150000;$('plNote').value='';
+  }
+  openM('mPrice');
+}
+function savePrice(){
+  const name=$('plName').value.trim();if(!name)return toast('Nama layanan/add-on wajib diisi!');
+  const id=$('epId').value, obj={id:id||'pl'+Date.now(),name,cat:$('plCat').value,price:+$('plPrice').value||0,note:$('plNote').value.trim()};
+  if(id){const i=db.pricelist.findIndex(x=>x.id===id);if(i>-1)db.pricelist[i]=obj}else db.pricelist.push(obj);
+  save();closeM('mPrice');renderPrice();toast('Pricelist disimpan!');
+}
+function delPrice(id){
+  if(!confirm('Hapus item pricelist ini?'))return;
+  db.pricelist=db.pricelist.filter(x=>x.id!==id);save();renderPrice();
+}
+function renderPrice(){
+  const list=(db.pricelist||[]).filter(p=>plFilter==='ALL'||p.cat===plFilter);
+  $('gPrice').innerHTML=list.map(p=>`
+    <div class="card" style="margin:0;display:flex;flex-direction:column;gap:6px">
+      <span class="bdg ${p.cat==='Paket Makeup'?'b-dp':'b-pk'}" style="align-self:flex-start">${esc(p.cat)}</span>
+      <b style="font-size:15px">${esc(p.name)}</b>
+      <div style="font-size:12px;color:var(--mut)">${esc(p.note||'-')}</div>
+      <div style="color:var(--rg2);font-weight:700;font-size:17px;margin-top:auto">${rp(p.price)}</div>
+      <div style="display:flex;gap:6px;margin-top:6px">
+        <button class="btn btn-sm btn-o" style="flex:1" onclick="openPrice('${p.id}')">Edit</button>
+        <button class="btn btn-sm btn-d" onclick="delPrice('${p.id}')">Hapus</button>
+      </div>
+    </div>
+  `).join('')||'<div class="card" style="grid-column:1/-1;text-align:center;color:var(--mut)">Belum ada item pricelist di kategori ini.</div>';
+}
+function copyPricelistWA(){
+  const s=db.set;
+  let txt=`✨ *PRICELIST ${s.name.toUpperCase()}* ✨\nIG: ${s.ig}\n\n`;
+  ['Paket Makeup','Add-on','Transport & Lainnya'].forEach(cat=>{
+    const items=(db.pricelist||[]).filter(x=>x.cat===cat);
+    if(items.length){
+      txt+=`*${cat.toUpperCase()}:*\n`;
+      items.forEach(i=>txt+=`• ${i.name} — *${rp(i.price)}*${i.note?` (${i.note})`:''}\n`);
+      txt+='\n';
+    }
+  });
+  if(db.inv.length){
+    txt+=`*SEWA KEBAYA & HEELS:*\n`;
+    db.inv.forEach(i=>txt+=`• ${i.name} (${i.size||'-'}) — *${rp(i.price)}*\n`);
+  }
+  navigator.clipboard.writeText(txt).then(()=>toast('Pricelist WA disalin! Tinggal paste ke chat klien.'));
+}
+
+// ==================== BOOKING + ADDONS + SEWA ====================
 function openBooking(id=null,preDate=null){
   $('ebId').value=id||'';$('cAlert').classList.remove('on');
+  $('bPkgSelect').innerHTML='<option value="">-- Pilih dari Pricelist atau ketik manual di bawah --</option>'+
+    (db.pricelist||[]).map(p=>`<option value="${p.id}">${esc(p.cat)}: ${esc(p.name)} (${rp(p.price)})</option>`).join('');
+
   if(id){
     const b=db.book.find(x=>x.id===id);
     $('mbTitle').textContent='Edit '+b.id;$('bCli').value=b.cli;$('bPhone').value=b.phone||'';$('bDate').value=b.date;
     $('bStart').value=b.start||'';$('bEnd').value=b.end||'';$('bLoc').value=b.loc||'';$('bSvc').value=b.svc||'';
     $('bMPrice').value=b.mPrice||0;$('bDisc').value=b.disc||0;$('bDp').value=b.dp||0;$('bStat').value=b.stat;$('bNote').value=b.note||'';
+    tAddons=JSON.parse(JSON.stringify(b.addons||[]));
     tRents=JSON.parse(JSON.stringify(b.rents||[]));
   }else{
     $('mbTitle').textContent='Booking Baru';$('bCli').value='';$('bPhone').value='';$('bDate').value=preDate||iso(new Date());
     $('bStart').value='06:00';$('bEnd').value='09:00';$('bLoc').value='';$('bSvc').value='';
-    $('bMPrice').value=0;$('bDisc').value=0;$('bDp').value=0;$('bStat').value='DP';$('bNote').value='';tRents=[];
+    $('bMPrice').value=0;$('bDisc').value=0;$('bDp').value=0;$('bStat').value='DP';$('bNote').value='';
+    tAddons=[];tRents=[];
   }
-  renderRents();calcB();chkConflict();openM('mBook');
+  renderAddons();renderRents();calcB();chkConflict();openM('mBook');
+}
+
+function pickPkg(pid){
+  const p=(db.pricelist||[]).find(x=>x.id===pid);if(!p)return;
+  $('bSvc').value=p.name;$('bMPrice').value=p.price;calcB();
+}
+
+function addAddon(){
+  const list=db.pricelist||[];
+  if(!list.length)return toast('Tambah item di menu Pricelist dulu.');
+  const def=list.find(x=>x.cat==='Add-on')||list[0];
+  tAddons.push({id:def.id,name:def.name,qty:1,price:def.price});
+  renderAddons();calcB();
+}
+
+function renderAddons(){
+  const list=db.pricelist||[];
+  $('aRows').innerHTML=tAddons.map((a,idx)=>`
+    <div style="display:grid;grid-template-columns:2fr 65px 110px auto;gap:6px;align-items:center">
+      <select onchange="const p=db.pricelist.find(x=>x.id===this.value);tAddons[${idx}].id=p.id;tAddons[${idx}].name=p.name;tAddons[${idx}].price=p.price;renderAddons();calcB()">
+        ${list.map(p=>`<option value="${p.id}" ${p.id===a.id?'selected':''}>${esc(p.name)} (${rp(p.price)})</option>`).join('')}
+      </select>
+      <input type="number" min="1" value="${a.qty}" title="Jumlah" onchange="tAddons[${idx}].qty=+this.value;calcB()">
+      <input type="number" min="0" value="${a.price}" title="Harga" oninput="tAddons[${idx}].price=+this.value;calcB()">
+      <button type="button" class="btn btn-sm btn-d" onclick="tAddons.splice(${idx},1);renderAddons();calcB()">&times;</button>
+    </div>`).join('')||'<div style="font-size:12px;color:var(--mut)">Belum ada tambahan (hairdo, fakenail, dll).</div>';
 }
 
 function addRent(){
@@ -453,8 +600,11 @@ function renderRents(){
 }
 
 function calcB(){
-  const m=+$('bMPrice').value||0, r=tRents.reduce((s,x)=>s+(+x.price||0)*(+x.qty||1),0), d=+$('bDisc').value||0;
-  const total=Math.max(0,m+r-d), dp=$('bStat').value==='Lunas'?total:(+$('bDp').value||0);
+  const m=+$('bMPrice').value||0,
+        a=tAddons.reduce((s,x)=>s+(+x.price||0)*(+x.qty||1),0),
+        r=tRents.reduce((s,x)=>s+(+x.price||0)*(+x.qty||1),0),
+        d=+$('bDisc').value||0;
+  const total=Math.max(0,m+a+r-d), dp=$('bStat').value==='Lunas'?total:(+$('bDp').value||0);
   $('bTot').textContent=rp(total);$('bRem').textContent=rp($('bStat').value==='Batal'?0:Math.max(0,total-dp));
 }
 
@@ -483,7 +633,7 @@ function saveBook(){
   const cli=$('bCli').value.trim(), date=$('bDate').value;
   if(!cli||!date)return toast('Nama klien & tanggal wajib diisi!');
   const eid=$('ebId').value;
-  const obj={id:eid||'INV-'+String(Date.now()).slice(-5),cli,phone:$('bPhone').value.trim(),date,start:$('bStart').value,end:$('bEnd').value,loc:$('bLoc').value.trim(),svc:$('bSvc').value.trim(),mPrice:+$('bMPrice').value||0,rents:JSON.parse(JSON.stringify(tRents)),disc:+$('bDisc').value||0,dp:+$('bDp').value||0,stat:$('bStat').value,note:$('bNote').value.trim()};
+  const obj={id:eid||'INV-'+String(Date.now()).slice(-5),cli,phone:$('bPhone').value.trim(),date,start:$('bStart').value,end:$('bEnd').value,loc:$('bLoc').value.trim(),svc:$('bSvc').value.trim(),mPrice:+$('bMPrice').value||0,addons:JSON.parse(JSON.stringify(tAddons)),rents:JSON.parse(JSON.stringify(tRents)),disc:+$('bDisc').value||0,dp:+$('bDp').value||0,stat:$('bStat').value,note:$('bNote').value.trim()};
   if(eid){const i=db.book.findIndex(x=>x.id===eid);if(i>-1)db.book[i]=obj}else db.book.push(obj);
   save();closeM('mBook');allUI();toast('Booking tersimpan aman!');
 }
@@ -495,10 +645,12 @@ function renderBooks(){
   const list=db.book.filter(b=>(fs==='ALL'||b.stat===fs)&&(!q||`${b.cli} ${b.svc} ${b.loc}`.toLowerCase().includes(q))).sort((a,b)=>b.date.localeCompare(a.date));
   $('tBooks').innerHTML=list.map(b=>{
     const t=tot(b), bc=b.stat==='Lunas'?'b-ok':b.stat==='Batal'?'b-no':'b-dp';
+    const addB=(b.addons||[]).map(x=>`<span class="bdg b-dp">+${esc(x.name)}${x.qty>1?' x'+x.qty:''}</span>`).join(' ');
+    const rntB=(b.rents||[]).map(r=>`<span class="bdg b-pk">${esc(r.name)} x${r.qty}</span>`).join(' ');
     return `<tr>
       <td><b>${b.date}</b><br><small style="color:var(--mut)">${b.start||'-'}-${b.end||'-'}</small></td>
       <td><b>${esc(b.cli)}</b><br><small style="color:var(--mut)">${esc(b.loc)}</small></td>
-      <td>${esc(b.svc||'Sewa')}<br>${(b.rents||[]).map(r=>`<span class="bdg b-pk">${esc(r.name)} x${r.qty}</span>`).join(' ')}</td>
+      <td>${esc(b.svc||'Sewa')}<div style="display:flex;gap:3px;flex-wrap:wrap;margin-top:3px">${addB} ${rntB}</div></td>
       <td><b style="color:var(--rg2)">${rp(t.total)}</b><br><small style="color:var(--blush)">Sisa: ${rp(t.rem)}</small></td>
       <td><span class="bdg ${bc}">${b.stat}</span></td>
       <td><div style="display:flex;gap:4px;flex-wrap:wrap"><button class="btn btn-sm btn-g" onclick="openInvPrint('${b.id}')">Invoice</button><button class="btn btn-sm btn-o" onclick="openBooking('${b.id}')">Edit</button><button class="btn btn-sm btn-d" onclick="delBook('${b.id}')">Hapus</button></div></td>
@@ -510,6 +662,7 @@ function openInvPrint(id){
   const b=db.book.find(x=>x.id===id), s=db.set, t=tot(b);
   let rows='';
   if(b.svc||t.m)rows+=`<tr><td><b>Jasa Makeup:</b> ${esc(b.svc)} (${b.date} ${b.start}-${b.end})</td><td>1</td><td align="right">${rp(t.m)}</td></tr>`;
+  (b.addons||[]).forEach(a=>rows+=`<tr><td><b>Tambahan:</b> ${esc(a.name)}</td><td>${a.qty}</td><td align="right">${rp(a.price*a.qty)}</td></tr>`);
   (b.rents||[]).forEach(r=>rows+=`<tr><td><b>Sewa:</b> ${esc(r.name)} (${r.rs} s/d ${r.re})</td><td>${r.qty}</td><td align="right">${rp(r.price*r.qty)}</td></tr>`);
   $('invArea').innerHTML=`
     <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-bottom:2px solid #b76e79;padding-bottom:10px;margin-bottom:12px">
@@ -521,6 +674,7 @@ function openInvPrint(id){
     <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px">
       <div style="font-size:12px;flex:1"><b>Transfer:</b> ${esc(s.bank)}<br><br><b>Ketentuan:</b><br><span style="white-space:pre-line">${esc(s.terms)}</span></div>
       <div style="width:230px;background:#fdf3f5;padding:12px;border-radius:8px;border:1px solid #e6b2ba;font-size:13px">
+        ${t.d?`<div class="row" style="margin:0 0 4px"><span>Diskon:</span><span>- ${rp(t.d)}</span></div>`:''}
         <div class="row" style="margin:0 0 4px"><span>Total:</span><b>${rp(t.total)}</b></div>
         <div class="row" style="margin:0 0 4px"><span>Dibayar/DP:</span><span>${rp(t.paid)}</span></div>
         <div class="row" style="margin:0;color:#9c3b4a;border-top:1px dashed #b76e79;padding-top:6px"><b>Sisa:</b><b>${rp(t.rem)}</b></div>
@@ -528,7 +682,8 @@ function openInvPrint(id){
     </div>`;
   $('btnWaInv').onclick=()=>{
     let ph=(b.phone||'').replace(/\D/g,'');if(ph.startsWith('0'))ph='62'+ph.slice(1);
-    const msg=`Halo Kak ${b.cli}, berikut Invoice *${s.name}* (${b.id}):\nTgl: ${b.date}\nTotal: *${rp(t.total)}*\nDP/Masuk: ${rp(t.paid)}\nSisa: *${rp(t.rem)}*\nTransfer: ${s.bank}`;
+    const adds=(b.addons||[]).map(x=>`${x.name} (x${x.qty})`).join(', ');
+    const msg=`Halo Kak ${b.cli}, berikut Invoice *${s.name}* (${b.id}):\nTgl: ${b.date}\nLayanan: ${b.svc||'-'}${adds?`\nTambahan: ${adds}`:''}\nTotal: *${rp(t.total)}*\nDP/Masuk: ${rp(t.paid)}\nSisa: *${rp(t.rem)}*\nTransfer: ${s.bank}`;
     window.open(`https://wa.me/${ph}?text=${encodeURIComponent(msg)}`,'_blank');
   };
   openM('mInvPrint');
@@ -611,16 +766,11 @@ function upImg(ev,tid){
   const rd=new FileReader();rd.onload=e=>{const im=new Image();im.onload=()=>{const s=Math.min(1,600/im.width),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);$(tid).value=c.toDataURL('image/jpeg',.72);toast('Foto siap disimpan!')};im.src=e.target.result};rd.readAsDataURL(f);
 }
 
-function loadSet(){const s=db.set;$('bName').textContent=s.name;$('bLogo').textContent=(s.name||'R')[0];$('pName').value=s.name;$('pIg').value=s.ig;$('pWa').value=s.wa;$('pBank').value=s.bank;$('pAddr').value=s.addr;$('pTerms').value=s.terms}
+function loadSet(){const s=db.set;$('bName').textContent=s.name;$('bLogo').textContent=(s.name||'D')[0];$('pName').value=s.name;$('pIg').value=s.ig;$('pWa').value=s.wa;$('pBank').value=s.bank;$('pAddr').value=s.addr;$('pTerms').value=s.terms}
 function saveSet(){db.set={name:$('pName').value,ig:$('pIg').value,wa:$('pWa').value,bank:$('pBank').value,addr:$('pAddr').value,terms:$('pTerms').value};save();loadSet();toast('Profil disimpan!')}
 function resetDemo(){if(confirm('Reset data ke contoh awal?')){db=defData();save();allUI()}}
 
-// ==================== BRANKAS BACKUP & RESTORE ====================
-function markBackedUp(){
-  db.lastBackup=new Date().toLocaleString('id-ID');
-  db.dirty=false;
-  saveSafeData();
-}
+function markBackedUp(){db.lastBackup=new Date().toLocaleString('id-ID');db.dirty=false;saveSafeData()}
 async function backupShare(){
   const name=`Backup-MUA-${iso(new Date())}.json`;
   const file=new File([JSON.stringify(db,null,2)],name,{type:'application/json'});
@@ -633,19 +783,17 @@ function backupDownload(){
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));
   a.download=`Backup-MUA-${iso(new Date())}.json`;
-  a.click();
-  markBackedUp();
-  toast('File cadangan terunduh! Simpan ke GDrive / WA Anda.');
+  a.click();markBackedUp();toast('File cadangan terunduh!');
 }
 function restoreBackup(ev){
   const f=ev.target.files[0];if(!f)return;
   const r=new FileReader();r.onload=e=>{
-    try{const d=JSON.parse(e.target.result);if(!d.book)throw 0;db=d;db.dirty=false;saveSafeData();allUI();closeM('mVault');toast('Semua data berhasil dipulihkan!')}
+    try{const d=JSON.parse(e.target.result);if(!d.book)throw 0;if(!d.pricelist)d.pricelist=defPricelist();db=d;db.dirty=false;saveSafeData();allUI();closeM('mVault');toast('Semua data berhasil dipulihkan!')}
     catch{toast('File cadangan tidak valid.')}
   };r.readAsText(f);
 }
 
-function allUI(){loadSet();renderDash();renderBooks();renderCal();renderInv();renderPort();updBackupUI()}
+function allUI(){loadSet();renderDash();renderBooks();renderCal();renderPrice();renderInv();renderPort();updBackupUI()}
 window.addEventListener('DOMContentLoaded',async()=>{
   db=await loadSafeData();
   allUI();
